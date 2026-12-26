@@ -1,148 +1,63 @@
 <script setup lang="ts">
-import { BriefcaseIcon, CalendarDateRangeIcon } from '@heroicons/vue/16/solid'
-import { storeToRefs } from 'pinia';
-import careerList from '@/content/careers.json';
-import siteContent from '@/content/site.json';
-import type CommonModal from '../Common/CommonModal.vue';
+import careerData from '@/content/careers.json'
+import site from '@/content/site.json'
+import { ChevronDownIcon } from '@heroicons/vue/24/outline'
+import type { Study } from './CaseStudies.vue'
 
-const { careerDOM } = storeToRefs(useScrollStore());
-const refCareer = ref<HTMLElement | null>(null);
-const modalRef = ref<InstanceType<typeof CommonModal> | null>(null);
-type Career = (typeof careerList)[number];
-
-const openModal = (data: Career) => {
-  modalRef.value?.open(data);
-}
-
-onMounted(() => {
-  careerDOM.value = refCareer.value;
-})
+const careers: {
+  period: string
+  company: string
+  position: string
+  description?: string
+  highlights?: string[]
+  studies?: Study[]
+  responsibilities?: { title: string, items?: string[] }[]
+}[] = careerData
 </script>
+
 <template>
-<div ref="refCareer">
-  <h1>{{ siteContent.headings.career }}</h1>
-  <div class="content-section ">
-    <div v-for="(data, index) in careerList" :key="index">
-      <div class="timeline-item">
-        <CalendarDateRangeIcon class="icon"/>
-        <span class="period">{{ data.period }}</span>
+  <section>
+    <h2>{{ site.headings.career }}</h2>
+    <article v-for="career in careers" :key="career.company + career.period">
+      <div class="period">{{ career.period }}</div>
+      <div>
+        <h3>{{ career.company }}</h3>
+        <div class="position">{{ career.position }}</div>
+        <p v-if="career.description">{{ career.description }}</p>
+        <h4 v-if="career.highlights?.length" class="highlights">주요 성과</h4>
+        <ul v-if="career.highlights?.length">
+          <li v-for="item in career.highlights" :key="item">
+            <template v-for="(part, i) in item.split(/(\d+(?:\.\d+)?%)/)" :key="i">
+              <strong v-if="i % 2">{{ part }}</strong><template v-else>{{ part }}</template>
+            </template>
+          </li>
+        </ul>
+        <details v-if="career.responsibilities?.length">
+          <summary>세부 업무 보기 <ChevronDownIcon /></summary>
+          <div v-for="group in career.responsibilities" :key="group.title">
+            <h4>{{ group.title }}</h4>
+            <ul><li v-for="item in group.items" :key="item">{{ item }}</li></ul>
+          </div>
+        </details>
+        <CaseStudies v-if="career.studies?.length" :studies="career.studies" />
       </div>
-      <div class="timeline-item">
-        <BriefcaseIcon class="icon"/>
-        <p class="company pointer" @click="openModal(data)">
-          {{ data.company }}: <span class="position">{{ data.position }}</span>
-        </p>
-      </div>
-      <Divider
-        v-if="index < careerList.length - 1"
-        color="var(--color-accent2)"
-      />
-    </div>
-  </div>
-  <CommonModal
-    ref="modalRef"
-    size="large"
-    show-close-button
-  >
-    <template #content="{ data }">
-      <div class="modal-career-content">
-        <div class="career-header">
-          <p class="career-title">{{ data?.company }}</p>
-          <span class="career-subtitle">{{ data?.position }}</span>
-          &nbsp;
-          <span class="career-period">{{ data?.period }}</span>
-        </div>
-
-        <div class="career-description">
-          <p>{{ data?.description }}</p>
-        </div>
-
-        <div class="career-responsibilities">
-          <ul class="responsibilities">
-            <CommonDropdown
-              v-for="responsibility in data?.responsibilities"
-              :key="responsibility.title"
-              :item="responsibility.title"
-              :sub-items="responsibility.items"
-              :use-arrow="true"
-            />
-          </ul>
-        </div>
-      </div>
-    </template>
-  </CommonModal>
-</div>
+    </article>
+  </section>
 </template>
+
 <style scoped>
-;
-.timeline-item {
-  display: flex;
-  align-items: center;
-}
-.icon {
-  margin-right: 2px;
-}
-.period {
-  font-size: xx-large;
-}
-.company {
-  display: inline-block;
-  font-size: large;
-  margin-right: 5px;
-}
-.company:hover {
-  color: var(--color-accent1);
-}
-
-/* 모달 내부 스타일 */
-.modal-career-content {
-  .career-header {
-    margin-bottom: 24px;
-    border-bottom: 2px solid var(--color-accent1);
-    padding-bottom: 16px;
-  }
-
-  .career-title {
-    font-size: 2.5rem;
-    font-weight: 500;
-    color: var(--color-text);
-    /* margin-bottom: 8px; */
-    margin: 0;
-  }
-
-  .career-subtitle {
-    font-size: 1.5rem;
-    font-weight: 500;
-    color: var(--color-text);
-    opacity: 0.9;
-    margin-bottom: 8px;
-  }
-
-  .career-period {
-    font-size: 1.2rem;
-    color: var(--color-accent2);
-    font-weight: 500;
-  }
-
-  .career-description {
-    margin-bottom: 24px;
-    line-height: 1.4;
-    font-size: 1.1rem;
-    color: var(--color-text);
-    opacity: 0.9;
-  }
-
-  .career-responsibilities {
-    h2 {
-      font-size: 1.8rem;
-      margin-bottom: 16px;
-      color: var(--color-text);
-    }
-
-    .responsibilities {
-      list-style: none;
-      padding: 0;
-    }
-  }
-}
+article { display: grid; grid-template-columns: 26% 1fr; gap: 15px; }
+article + article { margin-top: 34px; padding-top: 34px; border-top: 1px solid var(--line); }
+.period { font: 600 15px/1.8 ui-monospace, Consolas, monospace; color: var(--accent); }
+.position { margin: 4px 0 14px; font-size: 15px; color: var(--muted); }
+ul { padding-left: 20px; margin: 12px 0; }
+li { list-style: disc; padding-left: 3px; line-height: 1.85; }
+li::marker, strong { color: var(--accent); }
+summary { display: flex; align-items: center; gap: 6px; cursor: pointer; color: var(--accent); font-weight: 600; font-size: 15px; padding: 10px 0; width: fit-content; }
+summary::-webkit-details-marker { display: none; }
+details[open] svg { transform: rotate(180deg); }
+details div { padding: 18px 20px 8px; background: var(--soft); }
+h4 { margin: 0; }
+.highlights { margin-top: 22px; }
+@media(max-width: 700px) { article { grid-template-columns: 1fr; gap: 5px; } }
 </style>

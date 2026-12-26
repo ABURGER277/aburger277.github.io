@@ -27,7 +27,6 @@ content:
     format: json
     fields:
       - { name: name, label: 이름, type: string, required: true }
-      - { name: birth, label: 생년월일, type: string, required: true, description: "예: 1996. 5. 4" }
       - name: mail
         label: 연락받을 이메일
         type: string
@@ -57,6 +56,21 @@ content:
       - { name: company, label: 회사·기관, type: string, required: true }
       - { name: position, label: 직무, type: string, required: true }
       - { name: description, label: 한눈에 보는 업무 소개, type: text, description: "회사에서 맡은 역할을 간단히 적으세요. 자세한 내용은 아래 주요 업무에 입력하세요." }
+      - { name: highlights, label: 대표 성과, type: string, list: true }
+      - name: studies
+        label: 기술적 문제 해결 경험
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{title}"
+        fields:
+          - { name: title, label: 사례 제목, type: string, required: true }
+          - { name: topic, label: 관련 기술, type: string, required: true }
+          - { name: problem, label: 문제, type: text, required: true }
+          - { name: analysis, label: 원인 분석, type: text, required: true }
+          - { name: decision, label: 기술 선택, type: text, required: true }
+          - { name: result, label: 결과, type: text, required: true }
       - name: responsibilities
         label: 주요 업무
         type: object
@@ -98,7 +112,7 @@ content:
     format: json
     list: true
     fields:
-      - { name: title, label: 프로젝트 이름, type: string, required: true, description: "기존 항목을 수정하거나 새 항목을 추가하세요. 사이트의 Experiments 영역에 표시됩니다." }
+      - { name: title, label: 프로젝트 이름, type: string, required: true, description: "사이트의 Projects 영역에 표시됩니다." }
       - { name: description, label: 프로젝트 소개, type: text, required: true, description: "무엇을 만들었는지, 맡은 역할과 성과를 적으세요. Enter로 줄을 나눌 수 있습니다." }
       - { name: techStacks, label: 언어·프레임워크, type: string, list: true, description: "예: Vue.js, TypeScript. 한 항목에 기술 하나씩 입력하세요." }
       - { name: used, label: 도구·라이브러리, type: string, list: true, description: "예: Vite, GitHub Actions. 항목 순서대로 표시됩니다." }
@@ -109,111 +123,35 @@ content:
         type: image
         description: "기존 이미지를 선택하거나 새로 업로드하세요. 이미지가 없으면 비워 두어도 됩니다."
 
-  - name: "site"
-    label: "05 · 사이트 문구 관리"
-    type: "file"
-    path: "src/content/site.json"
-    format: "json"
+  - name: site
+    label: 05 · 사이트 문구 관리
+    type: file
+    path: src/content/site.json
+    format: json
     fields:
-      - name: "navigation"
-        label: "상단·모바일 메뉴"
-        type: "object"
+      - name: navigation
+        label: 상단 메뉴
+        type: object
         fields:
-          - name: "profile"
-            label: "프로필"
-            type: "string"
-            required: true
-            description: "기본 문구 예: Profile"
-          - name: "career"
-            label: "경력"
-            type: "string"
-            required: true
-            description: "기본 문구 예: Career"
-          - name: "project"
-            label: "프로젝트"
-            type: "string"
-            required: true
-            description: "기본 문구 예: Project"
-          - name: "experiments"
-            label: "실험"
-            type: "string"
-            required: true
-            description: "기본 문구 예: Experiments"
-          - name: "theme"
-            label: "테마"
-            type: "string"
-            required: true
-            description: "기본 문구 예: Theme"
-      - name: "headings"
-        label: "본문 섹션 제목"
-        type: "object"
+          - { name: profile, label: 프로필, type: string, required: true }
+          - { name: career, label: 경력, type: string, required: true }
+          - { name: theme, label: 테마, type: string, required: true }
+          - { name: projects, label: 프로젝트, type: string, required: true }
+          - { name: contact, label: 연락처, type: string, required: true }
+      - name: headings
+        label: 본문 섹션 제목
+        type: object
         fields:
-          - name: "profile"
-            label: "프로필"
-            type: "string"
-            required: true
-            description: "기본 문구 예: Profile"
-          - name: "career"
-            label: "경력"
-            type: "string"
-            required: true
-            description: "기본 문구 예: Career Timeline"
-          - name: "project"
-            label: "프로젝트"
-            type: "string"
-            required: true
-            description: "기본 문구 예: Project List"
-          - name: "experiments"
-            label: "실험"
-            type: "string"
-            required: true
-            description: "기본 문구 예: Experiments"
-      - name: "projectPlaceholder"
-        label: "프로젝트 준비 안내"
-        type: "string"
-        required: true
-        description: "기본 문구 예: 작성중 입니다."
-      - name: "profileGithubLabel"
-        label: "프로필 GitHub 링크 문구"
-        type: "string"
-        required: true
-        description: "기본 문구 예: visit My Github!"
-      - name: "cardLabels"
-        label: "프로젝트 카드 · 버튼과 제목"
-        type: "object"
+          - { name: profile, label: 프로필, type: string, required: true }
+          - { name: career, label: 경력, type: string, required: true }
+          - { name: projects, label: 프로젝트, type: string, required: true }
+          - { name: studies, label: 문제 해결 사례, type: string, required: true }
+          - { name: contact, label: 연락처, type: string, required: true }
+      - { name: profileGithubLabel, label: 프로필 GitHub 링크, type: string, required: true }
+      - name: cardLabels
+        label: 카드 링크
+        type: object
         fields:
-          - name: "open"
-            label: "상세 보기 버튼"
-            type: "string"
-            required: true
-            description: "기본 문구 예: OPEN"
-          - name: "projectLink"
-            label: "프로젝트 링크"
-            type: "string"
-            required: true
-            description: "기본 문구 예: 프로젝트 보기"
-          - name: "noProjectLink"
-            label: "프로젝트 링크가 없을 때"
-            type: "string"
-            required: true
-            description: "기본 문구 예: no Link"
-          - name: "githubLink"
-            label: "GitHub 링크"
-            type: "string"
-            required: true
-            description: "기본 문구 예: 깃허브 보기"
-          - name: "noGithubLink"
-            label: "GitHub 링크가 없을 때"
-            type: "string"
-            required: true
-            description: "기본 문구 예: no Github"
-          - name: "used"
-            label: "사용 도구 제목"
-            type: "string"
-            required: true
-            description: "기본 문구 예: Used"
-          - name: "techStacks"
-            label: "기술 스택 제목"
-            type: "string"
-            required: true
-            description: "기본 문구 예: Tech Stacks"
+          - { name: projectLink, label: 프로젝트 링크, type: string, required: true }
+          - { name: githubLink, label: GitHub 링크, type: string, required: true }
+      - { name: contactMessage, label: 연락 안내, type: string, required: true }

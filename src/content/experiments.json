@@ -1,44 +1,39 @@
 [
   {
     "title": "Portfolio",
-    "description": "(현재 사이트) Vue3를 사용하여 만든 포트폴리오 사이트.\nvueUse라이브러리를 사용하여 스크롤 이벤트 처리와 LocalStorage 테마처리, 복사 이벤트를 구현 하였으며,\nvite-plugin-svg-icons 플러그인을 사용하여 최적화된 SVG아이콘 컴포넌트를 <image>태그와 동시 처리 가능한 CommonImage 컴포넌트를 구현해두었습니다.\nMulti-Theme 구현을 위해 색상 json을 css-vars에 적용해두었습니다.",
+    "description": "Vue 3로 만든 포트폴리오입니다. Pages CMS로 경력과 프로젝트를 관리하고, CSS 변수로 다섯 가지 테마를 구현했습니다.",
     "techStacks": [
-      "Vue.js",
-      "Typescript"
+      "Vue 3",
+      "TypeScript"
     ],
     "used": [
-      "vueUse",
-      "githubPage",
+      "VueUse",
       "Vite",
-      "vite-plugin-svg-icons",
-      "css-vars"
+      "Pages CMS"
     ],
     "link": "https://aburger277.github.io/",
-    "gitLink": "https://github.com/ABURGER277/aburger277.github.io",
-    "imgSrc": "/images/profile_image.jpg"
+    "gitLink": "https://github.com/ABURGER277/aburger277.github.io"
   },
   {
     "title": "T.I.L",
-    "description": "학습한 내용을 찾아보기 쉽게 정리해놓은 문서 아카이브입니다.\n공부와 동시에 문법 연습을 위하여 마크다운으로 작성했습니다.",
+    "description": "개발하며 배운 내용을 마크다운으로 정리한 개인 학습 기록입니다.",
     "used": [
       "Markdown"
     ],
-    "gitLink": "https://github.com/ABURGER277/TIL",
-    "imgSrc": "/src/assets/images/til.png"
+    "gitLink": "https://github.com/ABURGER277/TIL"
   },
   {
     "title": "Playground",
-    "description": "평소에 헷갈리는 Javascript, CSS 테스트를 위해 각종 실험을 기록한 아카이브 입니다.\n재사용성이 높다 판단되는 CSS를 보관하는 용도로도 사용하고 있습니다.\n간단한 사이트라 VanillaJS로 라우팅 및 이벤트 처리를 해두었습니다.",
+    "description": "JavaScript와 CSS의 동작을 직접 확인하고 재사용할 스타일을 모아 둔 실험 공간입니다. 라우팅과 이벤트 처리를 직접 구현했습니다.",
     "techStacks": [
-      "vanillaJS",
+      "JavaScript",
       "CSS",
       "HTML"
     ],
     "used": [
-      "githubPage"
+      "GitHub Pages"
     ],
     "link": "https://aburger277.github.io/playground/",
-    "gitLink": "https://github.com/ABURGER277/Playground",
-    "imgSrc": "/images/playground.png"
+    "gitLink": "https://github.com/ABURGER277/Playground"
   }
 ]

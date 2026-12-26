@@ -5,10 +5,10 @@
     "colors": {
       "primary": "#F6F8FA",
       "secondary": "#D9E2EC",
-      "accent1": "#0969DA",
+      "accent1": "#6544d8",
       "accent2": "#9FB3C8",
       "warning": "#FFDD57",
-      "text": "#2D3748",
+      "text": "#191927",
       "background": "#FFFFFF"
     }
   },
@@ -18,7 +18,7 @@
     "colors": {
       "primary": "#0D1117",
       "secondary": "#5C786E",
-      "accent1": "#0969DA",
+      "accent1": "#bba7ff",
       "accent2": "#9198A1",
       "warning": "#553F33",
       "text": "rgba(255, 255, 255, 0.87)",
@@ -57,7 +57,7 @@
     "colors": {
       "primary": "#032221",
       "secondary": "#d0d0d0",
-      "accent1": "#AAC8C4",
+      "accent1": "#b5f4d7",
       "accent2": "#707D7D",
       "warning": "#ff0000",
       "text": "#F1F7F6",

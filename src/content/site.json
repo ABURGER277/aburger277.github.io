@@ -1,26 +1,22 @@
 {
   "navigation": {
     "profile": "Profile",
-    "career": "Career",
-    "project": "Project",
-    "experiments": "Experiments",
-    "theme": "Theme"
+    "career": "Experience",
+    "theme": "Theme",
+    "projects": "Projects",
+    "contact": "Contact"
   },
   "headings": {
-    "profile": "Profile",
-    "career": "Career Timeline",
-    "project": "Project List",
-    "experiments": "Experiments"
+    "profile": "Frontend Developer",
+    "career": "Experience",
+    "projects": "Projects",
+    "studies": "기술적 문제 해결 경험",
+    "contact": "Contact"
   },
-  "projectPlaceholder": "작성중 입니다.",
-  "profileGithubLabel": "visit My Github!",
+  "profileGithubLabel": "GitHub",
   "cardLabels": {
-    "open": "OPEN",
     "projectLink": "프로젝트 보기",
-    "noProjectLink": "no Link",
-    "githubLink": "깃허브 보기",
-    "noGithubLink": "no Github",
-    "used": "Used",
-    "techStacks": "Tech Stacks"
-  }
+    "githubLink": "GitHub"
+  },
+  "contactMessage": "프로젝트나 개발 경험에 대해 궁금한 점이 있다면 이메일로 연락해 주세요."
 }
