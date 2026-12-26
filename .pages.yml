@@ -101,7 +101,7 @@ content:
       - { name: title, label: 프로젝트 이름, type: string, required: true, description: "기존 항목을 수정하거나 새 항목을 추가하세요. 사이트의 Experiments 영역에 표시됩니다." }
       - { name: description, label: 프로젝트 소개, type: text, required: true, description: "무엇을 만들었는지, 맡은 역할과 성과를 적으세요. Enter로 줄을 나눌 수 있습니다." }
       - { name: techStacks, label: 언어·프레임워크, type: string, list: true, description: "예: Vue.js, TypeScript. 한 항목에 기술 하나씩 입력하세요." }
-      - { name: used, label: 도구·라이브러리, type: string, list: true, description: "예: Vite, GSAP, GitHub Actions. 항목 순서대로 표시됩니다." }
+      - { name: used, label: 도구·라이브러리, type: string, list: true, description: "예: Vite, GitHub Actions. 항목 순서대로 표시됩니다." }
       - { name: link, label: 실행 중인 사이트 주소, component: webLink }
       - { name: gitLink, label: 소스 코드 주소, component: webLink }
       - name: imgSrc
@@ -115,57 +115,6 @@ content:
     path: "src/content/site.json"
     format: "json"
     fields:
-      - name: "landing"
-        label: "첫 화면 · 랜딩"
-        type: "object"
-        fields:
-          - name: "hero"
-            label: "첫 번째 화면"
-            type: "object"
-            fields:
-              - name: "title"
-                label: "제목"
-                type: "string"
-                required: true
-                description: "기본 문구 예: Welcome to My Portfolio"
-              - name: "content"
-                label: "설명"
-                type: "text"
-                required: true
-                description: "기본 문구 예: Scroll down to explore"
-          - name: "about"
-            label: "두 번째 화면 · 소개"
-            type: "object"
-            fields:
-              - name: "title"
-                label: "제목"
-                type: "string"
-                required: true
-                description: "기본 문구 예: About Me"
-              - name: "content"
-                label: "설명"
-                type: "text"
-                required: true
-                description: "기본 문구 예: 프론트엔드 개발자, 보다 나은 사용자 경험과 코드 개선을 위해 노력합니다."
-          - name: "projects"
-            label: "세 번째 화면 · 프로젝트"
-            type: "object"
-            fields:
-              - name: "title"
-                label: "제목"
-                type: "string"
-                required: true
-                description: "기본 문구 예: Projects"
-              - name: "content"
-                label: "설명"
-                type: "text"
-                required: true
-                description: "기본 문구 예: 많은 도전은 더 많은 경험을 만든다고 생각합니다."
-          - name: "moreButton"
-            label: "더 보기 버튼"
-            type: "string"
-            required: true
-            description: "기본 문구 예: 더 보기 →"
       - name: "navigation"
         label: "상단·모바일 메뉴"
         type: "object"
