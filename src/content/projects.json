@@ -1,1 +1,33 @@
-[]
+[
+  {
+    "title": "Portfolio",
+    "description": "Vue 3로 만든 포트폴리오입니다. Pages CMS로 경력과 프로젝트를 관리하고, CSS 변수로 다섯 가지 테마를 구현했습니다.",
+    "techStacks": [
+      "Vue 3",
+      "TypeScript"
+    ],
+    "used": [
+      "VueUse",
+      "Vite",
+      "Pages CMS"
+    ],
+    "link": "https://aburger277.github.io/",
+    "gitLink": "https://github.com/ABURGER277/aburger277.github.io"
+  },
+  {
+    "title": "WebTools",
+    "description": "개발과 일상 업무에서 자주 쓰는 데이터 변환·검증·생성 도구를 한곳에 모았습니다. 필요한 도구를 검색해 바로 사용할 수 있고, 입력한 데이터는 브라우저 안에서만 처리합니다.",
+    "techStacks": [
+      "Astro",
+      "JavaScript",
+      "HTML",
+      "CSS"
+    ],
+    "used": [
+      "Web APIs",
+      "GitHub Pages"
+    ],
+    "link": "https://aburger277.github.io/web-tools/",
+    "gitLink": "https://github.com/ABURGER277/web-tools"
+  }
+]

@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import path from 'path';
+import { seo } from './src/content/site.json';
 import Components from 'unplugin-vue-components/vite';
 import AutoImport from 'unplugin-auto-import/vite';
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
@@ -9,6 +10,15 @@ export default defineConfig(({ mode }) => {
   const isProduction = mode === 'production';
   return {
     plugins: [
+      {
+        name: 'portfolio-metadata',
+        transformIndexHtml(html) {
+          return html.replace(/\{\{seo\.(\w+)\}\}/g, (_, key: keyof typeof seo) =>
+            seo[key].replaceAll('&', '&amp;').replaceAll('<', '&lt;')
+              .replaceAll('>', '&gt;').replaceAll('"', '&quot;')
+          )
+        },
+      },
       vue(),
       createSvgIconsPlugin({
         iconDirs: [path.resolve(process.cwd(), 'src/assets/icons')],

@@ -13,9 +13,7 @@ export type Study = {
 
 defineProps<{ studies: Study[] }>()
 
-const steps = [
-  ['problem', '문제'], ['analysis', '원인 분석'], ['decision', '기술 선택'], ['result', '결과']
-] as const
+const steps = ['problem', 'analysis', 'decision', 'result'] as const
 </script>
 
 <template>
@@ -28,8 +26,8 @@ const steps = [
         <PlusIcon />
       </summary>
       <dl>
-        <div v-for="[key, label] in steps" :key="key">
-          <dt>{{ label }}</dt>
+        <div v-for="key in steps" :key="key">
+          <dt>{{ site.studyLabels[key] }}</dt>
           <dd>{{ study[key] }}</dd>
         </div>
       </dl>

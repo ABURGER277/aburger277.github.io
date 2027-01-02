@@ -13,9 +13,9 @@ const { copy, copied } = useClipboard({ legacy: true })
     </a>
     <div class="mail">
       <a :href="'mailto:' + profile.mail"><EnvelopeIcon />{{ profile.mail }}</a>
-      <button type="button" aria-label="이메일 복사" @click="copy(profile.mail)">
+      <button type="button" :aria-label="site.labels.copy" @click="copy(profile.mail)">
         <CheckIcon v-if="copied" /><DocumentDuplicateIcon v-else />
-        <span role="status">{{ copied ? '복사 완료' : '' }}</span>
+        <span role="status">{{ copied ? site.labels.copied : '' }}</span>
       </button>
     </div>
   </div>

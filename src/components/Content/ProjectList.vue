@@ -18,7 +18,7 @@ defineProps<{ title: string, items: Project[] }>()
   <section>
     <h2>{{ title }}</h2>
     <div class="grid">
-      <article v-for="item in items" :key="item.title">
+      <article v-for="(item, index) in items" :key="index">
         <img v-if="item.imgSrc" :src="item.imgSrc" alt="" loading="lazy">
         <h3>{{ item.title }}</h3>
         <p>{{ item.description }}</p>

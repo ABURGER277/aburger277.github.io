@@ -44,7 +44,7 @@ onClickOutside(picker, () => { menuOpen.value = false })
         @keydown.down.prevent="focusOption(index + 1)" @keydown.up.prevent="focusOption(index - 1)"
         @click="setTheme(theme.key); closeMenu()">
         <span class="sample" :style="{ background: theme.colors.background, color: theme.colors.accent1 }"></span>
-        {{ theme.name.toLowerCase() }}
+        {{ theme.name }}
         <CheckIcon v-if="index === selectedIndex" />
       </button>
     </div>
@@ -85,7 +85,6 @@ onClickOutside(picker, () => { menuOpen.value = false })
   font: inherit;
   font-size: 15px;
   font-weight: 500;
-  text-transform: capitalize;
   border-radius: 10px;
   outline-offset: -2px;
 }

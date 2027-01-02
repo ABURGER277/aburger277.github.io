@@ -24,7 +24,7 @@ const careers: {
         <h3>{{ career.company }}</h3>
         <div class="position">{{ career.position }}</div>
         <p v-if="career.description">{{ career.description }}</p>
-        <h4 v-if="career.highlights?.length" class="highlights">주요 성과</h4>
+        <h4 v-if="career.highlights?.length" class="highlights">{{ site.labels.highlights }}</h4>
         <ul v-if="career.highlights?.length">
           <li v-for="item in career.highlights" :key="item">
             <template v-for="(part, i) in item.split(/(\d+(?:\.\d+)?%)/)" :key="i">
@@ -33,7 +33,7 @@ const careers: {
           </li>
         </ul>
         <details v-if="career.responsibilities?.length">
-          <summary>세부 업무 보기 <ChevronDownIcon /></summary>
+          <summary>{{ site.labels.details }} <ChevronDownIcon /></summary>
           <div v-for="group in career.responsibilities" :key="group.title">
             <h4>{{ group.title }}</h4>
             <ul><li v-for="item in group.items" :key="item">{{ item }}</li></ul>

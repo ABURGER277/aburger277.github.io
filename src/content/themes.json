@@ -1,0 +1,32 @@
+{
+  "light": {
+    "name": "Light",
+    "background": "#FFFFFF",
+    "text": "#191927",
+    "accent1": "#6544d8"
+  },
+  "dark": {
+    "name": "Dark",
+    "background": "#151B23",
+    "text": "rgba(255, 255, 255, 0.87)",
+    "accent1": "#bba7ff"
+  },
+  "neon": {
+    "name": "Neon",
+    "background": "#000000",
+    "text": "#FFFFFF",
+    "accent1": "#FF00FF"
+  },
+  "woody": {
+    "name": "Woody",
+    "background": "#f0e9d4",
+    "text": "#2D3748",
+    "accent1": "#87563b"
+  },
+  "forest": {
+    "name": "Forest",
+    "background": "#03624C",
+    "text": "#F1F7F6",
+    "accent1": "#b5f4d7"
+  }
+}

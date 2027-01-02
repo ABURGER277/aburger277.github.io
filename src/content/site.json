@@ -18,5 +18,24 @@
     "projectLink": "프로젝트 보기",
     "githubLink": "GitHub"
   },
-  "contactMessage": "프로젝트나 개발 경험에 대해 궁금한 점이 있다면 이메일로 연락해 주세요."
+  "contactMessage": "프로젝트나 개발 경험에 대해 궁금한 점이 있다면 이메일로 연락해 주세요.",
+  "brand": "aburger",
+  "seo": {
+    "title": "박수진 | 프론트엔드 개발자",
+    "description": "Vue와 Nuxt로 사내 메신저를 개발하는 박수진의 경력과 프로젝트를 소개합니다.",
+    "shareDescription": "Vue와 Nuxt 기반 메신저 개발, 성능 최적화 경험과 개인 프로젝트"
+  },
+  "labels": {
+    "highlights": "주요 성과",
+    "details": "세부 업무 보기",
+    "copy": "이메일 복사",
+    "copied": "복사 완료",
+    "backToTop": "맨 위로"
+  },
+  "studyLabels": {
+    "problem": "문제",
+    "analysis": "원인 분석",
+    "decision": "기술 선택",
+    "result": "결과"
+  }
 }

@@ -1,23 +1,10 @@
-import themes from '../assets/themes.json';
+import palettes from '../content/themes.json';
 import { useLocalStorage, useMediaQuery } from '@vueuse/core';
 
-interface ThemeColors {
-  primary: string;
-  secondary: string;
-  accent1: string;
-  accent2: string;
-  warning: string;
-  text: string;
-  background: string;
-}
-
-interface Theme {
-  key: string;
-  name: string;
-  colors: ThemeColors;
-}
-
-const themesList: Theme[] = themes;
+const themesList = Object.entries(palettes).map(([key, { name, ...colors }]) => ({
+  key, name, colors
+}));
+type Theme = (typeof themesList)[number];
 
 export function useTheme() {
   const storedTheme = useLocalStorage<string>('theme', '');

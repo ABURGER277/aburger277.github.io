@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { useEventListener } from '@vueuse/core'
 import { CodeBracketIcon } from '@heroicons/vue/24/outline'
+import site from '@/content/site.json'
 
 const props = defineProps<{ sections: { id: string, title: string }[] }>()
 const active = ref('profile')
@@ -20,7 +21,7 @@ useEventListener(window, 'resize', trackSection)
 <template>
   <header>
     <nav class="wrap" aria-label="주요 메뉴">
-      <a class="brand" href="#profile" aria-label="aburger 홈"><CodeBracketIcon />aburger</a>
+      <a class="brand" href="#profile" :aria-label="site.brand + ' 홈'"><CodeBracketIcon />{{ site.brand }}</a>
       <div class="links">
         <a v-for="section in sections" :key="section.id" :href="'#' + section.id"
           :aria-current="active === section.id ? 'location' : undefined">{{ section.title }}</a>
